@@ -1,0 +1,11 @@
+node_modules
+.svelte-kit
+build
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+README.md
+*.log
+.env
+.env.*

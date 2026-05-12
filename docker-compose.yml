@@ -1,0 +1,14 @@
+services:
+  status:
+    build: .
+    container_name: uptime-status
+    ports:
+      - "3000:3000"
+    environment:
+      HOST_UPTIME_PATH: /host/proc/uptime
+      JOURNAL_ROOT: /host/var/log/journal
+      TZ: America/Mexico_City
+    volumes:
+      - /proc/uptime:/host/proc/uptime:ro
+      - /var/log/journal:/host/var/log/journal:ro
+    restart: unless-stopped
